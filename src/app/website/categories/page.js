@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import WebsiteLayout from '../components/layout/WebsiteLayout';
 import Container from '../components/layout/Container';
@@ -8,7 +8,7 @@ import SectionTitle from '../components/ui/SectionTitle';
 import CategoryCard from '../components/ui/CategoryCard';
 import Loader from '@/components/common/Loader';
 
-export default function CategoriesPage() {
+function CategoriesContent() {
   const searchParams = useSearchParams();
   const [categories, setCategories] = useState([]);
   const [search, setSearch] = useState('');
@@ -97,5 +97,13 @@ export default function CategoriesPage() {
         </Container>
       </section>
     </WebsiteLayout>
+  );
+}
+
+export default function CategoriesPage() {
+  return (
+    <Suspense fallback={<Loader />}>
+      <CategoriesContent />
+    </Suspense>
   );
 }
